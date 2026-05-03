@@ -32,11 +32,11 @@
   <div class="checkin-header">
     <h2>Today's 5Fs</h2>
     <p>Rate each from 1 to 10</p>
-    <div class="total-score-live" id="total-live">25/50</div>
+    <div class="total-score-live" id="total-live">0/25</div>
   </div>
   <div class="pillars-list" id="pillars-list"></div>
   <div class="checkin-footer">
-    <button class="btn btn-gold" id="submit-btn">Submit My 5Fs</button>
+    <button class="btn btn-gold" id="submit-btn" disabled>Rate All 5 (0/5)</button>
   </div>
 </div>
 
@@ -44,8 +44,8 @@
 <div class="screen" id="screen-result">
   <div class="result-icon">✨</div>
   <p class="result-label">Today's Score</p>
-  <div class="result-score" id="result-score">42</div>
-  <p class="result-outof">out of 50</p>
+  <div class="result-score" id="result-score">21</div>
+  <p class="result-outof" id="result-max">out of 25</p>
 
   <div class="result-breakdown" id="result-breakdown"></div>
 
@@ -67,7 +67,7 @@
 <div class="screen" id="screen-history">
   <div class="history-header">
     <h2>Your 7-Day Streak</h2>
-    <p>Daily totals out of 50</p>
+    <p>Daily totals out of 25</p>
   </div>
 
   <div class="bar-chart" id="bar-chart"></div>

@@ -1,12 +1,15 @@
-// 5Fs Collective PWA — app.js
+// 5Fs Collective PWA — app.js (1-5 emoji rating)
 
 const PILLARS = [
-  { key: 'faith',       label: 'Faith',       emoji: '🙏' },
-  { key: 'family',      label: 'Family',      emoji: '👨‍👩‍👧‍👦' },
-  { key: 'finance',     label: 'Finance',     emoji: '💰' },
-  { key: 'fitness',     label: 'Fitness',     emoji: '💪' },
-  { key: 'fulfillment', label: 'Fulfillment', emoji: '✨' }
+  { key: 'faith',       label: 'Faith',       emoji: '🙏', rating: '🙏' },
+  { key: 'family',      label: 'Family',      emoji: '👨‍👩‍👧‍👦', rating: '❤️' },
+  { key: 'finance',     label: 'Finance',     emoji: '💰', rating: '⭐' },
+  { key: 'fitness',     label: 'Fitness',     emoji: '💪', rating: '💪' },
+  { key: 'fulfillment', label: 'Fulfillment', emoji: '✨', rating: '✨' }
 ];
+
+const MAX_PER = 5;
+const MAX_TOTAL = PILLARS.length * MAX_PER; // 25
 
 const QUOTES = [
   { text: 'Commit to the LORD whatever you do, and he will establish your plans.', ref: 'Proverbs 16:3' },
@@ -20,30 +23,16 @@ const QUOTES = [
 
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
-// ── Storage helpers ──
-function todayKey() {
-  return new Date().toISOString().slice(0,10);
-}
-
-function getHistory() {
-  try { return JSON.parse(localStorage.getItem('5fs_history') || '{}'); } catch { return {}; }
-}
-
-function saveDay(scores) {
-  const h = getHistory();
-  h[todayKey()] = scores;
-  localStorage.setItem('5fs_history', JSON.stringify(h));
-}
-
-function hasDoneToday() {
-  return !!getHistory()[todayKey()];
-}
+// ── Storage ──
+const todayKey = () => new Date().toISOString().slice(0,10);
+const getHistory = () => { try { return JSON.parse(localStorage.getItem('5fs_history') || '{}'); } catch { return {}; } };
+const saveDay = (scores) => { const h = getHistory(); h[todayKey()] = scores; localStorage.setItem('5fs_history', JSON.stringify(h)); };
+const hasDoneToday = () => !!getHistory()[todayKey()];
 
 function getStreak() {
   const h = getHistory();
   let streak = 0;
   const d = new Date();
-  // If not done today, start checking from yesterday
   if (!h[todayKey()]) d.setDate(d.getDate() - 1);
   while (true) {
     const k = d.toISOString().slice(0,10);
@@ -84,19 +73,21 @@ function getPillarAverages() {
   });
 }
 
-function getDailyQuote() {
-  return QUOTES[new Date().getDay() % QUOTES.length];
-}
+const getDailyQuote = () => QUOTES[new Date().getDay() % QUOTES.length];
 
-// ── Screen navigation ──
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
 
-// ── Build check-in screen ──
+// ── Build check-in screen with emoji rating ──
+let currentScores = {};
+
 function buildCheckin() {
+  currentScores = {};
+  PILLARS.forEach(p => currentScores[p.key] = 0);
+
   const list = document.getElementById('pillars-list');
   list.innerHTML = '';
   PILLARS.forEach(p => {
@@ -105,45 +96,64 @@ function buildCheckin() {
     item.innerHTML = `
       <div class="pillar-label">
         <span class="pillar-name"><span class="pillar-emoji">${p.emoji}</span>${p.label}</span>
-        <span class="pillar-score" id="score-${p.key}">5</span>
+        <span class="pillar-score" id="score-${p.key}">—</span>
       </div>
-      <input type="range" min="1" max="10" value="5" id="slider-${p.key}" aria-label="${p.label}">
+      <div class="rating-row" data-key="${p.key}" data-emoji="${p.rating}">
+        ${[1,2,3,4,5].map(n => `<button type="button" class="rate-btn" data-val="${n}" aria-label="${p.label} ${n} of 5">${p.rating}</button>`).join('')}
+      </div>
     `;
     list.appendChild(item);
-    const slider = item.querySelector(`#slider-${p.key}`);
-    slider.addEventListener('input', () => {
-      document.getElementById(`score-${p.key}`).textContent = slider.value;
-      updateLiveTotal();
+  });
+
+  // Bind events
+  document.querySelectorAll('.rating-row').forEach(row => {
+    const key = row.dataset.key;
+    row.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.val);
+        currentScores[key] = val;
+        // Highlight buttons up to val
+        row.querySelectorAll('.rate-btn').forEach((b, i) => {
+          b.classList.toggle('active', i < val);
+        });
+        document.getElementById(`score-${key}`).textContent = `${val}/5`;
+        updateLiveTotal();
+      });
     });
   });
+
   updateLiveTotal();
 }
 
 function updateLiveTotal() {
-  const total = PILLARS.reduce((s,p) => s + parseInt(document.getElementById(`slider-${p.key}`)?.value || 5), 0);
-  document.getElementById('total-live').textContent = total + '/50';
+  const total = Object.values(currentScores).reduce((a,b) => a+(b||0), 0);
+  document.getElementById('total-live').textContent = `${total}/${MAX_TOTAL}`;
+
+  // Enable submit only when all 5 are rated
+  const allRated = PILLARS.every(p => currentScores[p.key] > 0);
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = !allRated;
+  btn.textContent = allRated ? 'Submit My 5Fs' : `Rate All 5 (${Object.values(currentScores).filter(v => v > 0).length}/5)`;
 }
 
-function getCheckinScores() {
-  const scores = {};
-  PILLARS.forEach(p => {
-    scores[p.key] = parseInt(document.getElementById(`slider-${p.key}`).value);
-  });
-  return scores;
-}
-
-// ── Build result screen ──
+// ── Result screen ──
 function buildResult(scores) {
   const total = PILLARS.reduce((s,p) => s + (scores[p.key] || 0), 0);
   document.getElementById('result-score').textContent = total;
+  document.getElementById('result-max').textContent = `out of ${MAX_TOTAL}`;
 
   const breakdown = document.getElementById('result-breakdown');
-  breakdown.innerHTML = PILLARS.map(p => `
-    <div class="breakdown-row">
-      <span class="breakdown-name">${p.emoji} ${p.label}</span>
-      <span class="breakdown-val">${scores[p.key]}/10</span>
-    </div>
-  `).join('');
+  breakdown.innerHTML = PILLARS.map(p => {
+    const v = scores[p.key];
+    const filled = p.rating.repeat(v);
+    const empty = '·'.repeat(MAX_PER - v);
+    return `
+      <div class="breakdown-row">
+        <span class="breakdown-name">${p.emoji} ${p.label}</span>
+        <span class="breakdown-emoji">${filled}<span style="opacity:0.3">${empty}</span></span>
+      </div>
+    `;
+  }).join('');
 
   const streak = getStreak();
   document.getElementById('streak-display').textContent = streak > 0
@@ -155,19 +165,17 @@ function buildResult(scores) {
   document.getElementById('quote-ref').textContent = `— ${q.ref}`;
 }
 
-// ── Build history screen ──
+// ── History ──
 function buildHistory() {
   const days = getLast7();
-  const maxTotal = 50;
   const chartEl = document.getElementById('bar-chart');
   chartEl.innerHTML = days.map(d => {
-    const pct = d.total ? Math.max(8, Math.round((d.total / maxTotal) * 100)) : 8;
+    const pct = d.total ? Math.max(8, Math.round((d.total / MAX_TOTAL) * 100)) : 8;
     const isEmpty = !d.total;
     return `
       <div class="bar-col">
         <span class="bar-score">${d.total || ''}</span>
-        <div class="bar-fill${d.isToday ? ' today' : ''}${isEmpty ? ' empty' : ''}"
-             style="height:${pct}%"></div>
+        <div class="bar-fill${d.isToday ? ' today' : ''}${isEmpty ? ' empty' : ''}" style="height:${pct}%"></div>
         <span class="bar-day">${d.dayName}</span>
       </div>
     `;
@@ -187,7 +195,7 @@ function buildHistory() {
   checkinBtn.style.display = hasDoneToday() ? 'none' : 'block';
 }
 
-// ── Streak badge on lock screen ──
+// ── Lock screen ──
 function updateLockScreen() {
   const streak = getStreak();
   const badge = document.getElementById('lock-streak-badge');
@@ -198,15 +206,18 @@ function updateLockScreen() {
     badge.style.display = 'none';
   }
   if (hasDoneToday()) {
-    document.getElementById('lock-title').textContent = 'Check-in Complete ✓';
-    document.getElementById('lock-sub').textContent = 'You\'ve already rated your 5Fs today. View your history or share your score.';
+    document.getElementById('lock-title').innerHTML = 'Check-in<br>Complete ✓';
+    document.getElementById('lock-sub').textContent = 'You\'ve already rated your 5Fs today. View your score or check history.';
     document.getElementById('lock-begin-btn').textContent = 'View My Score';
+  } else {
+    document.getElementById('lock-title').innerHTML = 'Rate Your 5Fs<br>to Start Your Day';
+    document.getElementById('lock-sub').innerHTML = 'Faith. Family. Finance. Fitness. Fulfillment.<br>10 seconds. Total honesty.';
+    document.getElementById('lock-begin-btn').textContent = 'Begin Check-in';
   }
 }
 
 // ── Init ──
 document.addEventListener('DOMContentLoaded', () => {
-  // Register service worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/app/sw.js').catch(() => {});
   }
@@ -214,44 +225,39 @@ document.addEventListener('DOMContentLoaded', () => {
   updateLockScreen();
   buildCheckin();
 
-  // Lock screen begin
   document.getElementById('lock-begin-btn').addEventListener('click', () => {
     if (hasDoneToday()) {
-      const h = getHistory();
-      buildResult(h[todayKey()]);
+      buildResult(getHistory()[todayKey()]);
       showScreen('screen-result');
     } else {
       showScreen('screen-checkin');
     }
   });
 
-  // Lock screen → history
   document.getElementById('lock-history-btn')?.addEventListener('click', () => {
     buildHistory();
     showScreen('screen-history');
   });
 
-  // Submit check-in
   document.getElementById('submit-btn').addEventListener('click', () => {
-    const scores = getCheckinScores();
-    saveDay(scores);
-    buildResult(scores);
+    const allRated = PILLARS.every(p => currentScores[p.key] > 0);
+    if (!allRated) return;
+    saveDay({...currentScores});
+    buildResult(currentScores);
     showScreen('screen-result');
   });
 
-  // Result → history
   document.getElementById('view-history-btn').addEventListener('click', () => {
     buildHistory();
     showScreen('screen-history');
   });
 
-  // Result → share to Skool
   document.getElementById('share-skool-btn').addEventListener('click', () => {
-    const h = getHistory();
-    const scores = h[todayKey()];
+    const scores = getHistory()[todayKey()];
     const total = scores ? PILLARS.reduce((s,p) => s + (scores[p.key]||0), 0) : 0;
     const streak = getStreak();
-    const text = `My 5Fs score today: ${total}/50 🔥 ${streak} day streak!\n🙏 Faith: ${scores?.faith||0} | 👨‍👩‍👧‍👦 Family: ${scores?.family||0} | 💰 Finance: ${scores?.finance||0} | 💪 Fitness: ${scores?.fitness||0} | ✨ Fulfillment: ${scores?.fulfillment||0}\n\nJoin me: the5fscollective.com`;
+    const lines = PILLARS.map(p => `${p.emoji} ${p.label}: ${p.rating.repeat(scores?.[p.key]||0)}`).join('\n');
+    const text = `My 5Fs Today: ${total}/${MAX_TOTAL} 🔥 ${streak} day streak!\n\n${lines}\n\nJoin me: the5fscollective.com`;
     if (navigator.share) {
       navigator.share({ title: '5Fs Daily Score', text }).catch(() => {});
     } else {
@@ -259,19 +265,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // History → check in
   document.getElementById('history-checkin-btn')?.addEventListener('click', () => {
     buildCheckin();
     showScreen('screen-checkin');
   });
 
-  // History → back
   document.getElementById('history-back-btn')?.addEventListener('click', () => {
     showScreen('screen-lock');
     updateLockScreen();
   });
 
-  // Result → back to lock
   document.getElementById('result-back-btn')?.addEventListener('click', () => {
     showScreen('screen-lock');
     updateLockScreen();
