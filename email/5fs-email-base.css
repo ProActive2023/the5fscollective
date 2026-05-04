@@ -1,0 +1,351 @@
+/* ========================================
+   5Fs Collective — Email Stylesheet
+   Navy #0A1628 | Gold #C9A84C
+   ======================================== */
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body, table, td, p, a, li, blockquote {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+
+/* ---- GLOBAL ---- */
+body {
+  background-color: #F4F5F7;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 16px;
+  color: #1A1A2E;
+  line-height: 1.6;
+}
+
+/* ---- WRAPPER ---- */
+.email-wrapper {
+  width: 100%;
+  background-color: #F4F5F7;
+  padding: 32px 16px;
+}
+
+.email-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(10, 22, 40, 0.08);
+}
+
+/* ---- HEADER ---- */
+.email-header {
+  background-color: #0A1628;
+  padding: 32px 40px;
+  text-align: center;
+}
+
+.email-logo {
+  font-family: 'Georgia', serif;
+  font-size: 36px;
+  font-weight: bold;
+  color: #C9A84C;
+  letter-spacing: 2px;
+  text-decoration: none;
+  display: block;
+}
+
+.email-logo-sub {
+  font-family: 'Arial', sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  color: #C9A84C;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  opacity: 0.8;
+  display: block;
+}
+
+.email-header-rule {
+  width: 60px;
+  height: 2px;
+  background-color: #C9A84C;
+  margin: 20px auto 0;
+  opacity: 0.4;
+}
+
+/* ---- HERO IMAGE AREA ---- */
+.email-hero {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.email-hero-placeholder {
+  background: linear-gradient(135deg, #0A1628 0%, #1a2f4e 100%);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.email-hero-eyebrow {
+  font-family: 'Arial', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #C9A84C;
+  margin-bottom: 12px;
+}
+
+.email-hero-title {
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+/* ---- BODY ---- */
+.email-body {
+  padding: 40px 48px;
+}
+
+.email-greeting {
+  font-family: 'Georgia', serif;
+  font-size: 20px;
+  color: #0A1628;
+  margin-bottom: 24px;
+}
+
+.email-text {
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  color: #3A3A4A;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.email-text strong {
+  color: #0A1628;
+  font-weight: bold;
+}
+
+.email-text em {
+  font-style: italic;
+  color: #5A5A6A;
+}
+
+/* ---- PULL QUOTE ---- */
+.email-quote {
+  border-left: 3px solid #C9A84C;
+  padding: 16px 24px;
+  margin: 28px 0;
+  background-color: #F9F8F4;
+  border-radius: 0 4px 4px 0;
+}
+
+.email-quote p {
+  font-family: 'Georgia', serif;
+  font-size: 17px;
+  color: #0A1628;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.email-quote cite {
+  display: block;
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  color: #C9A84C;
+  margin-top: 8px;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---- 5 PILLARS DISPLAY ---- */
+.pillars-grid {
+  display: flex;
+  gap: 8px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.pillar-chip {
+  flex: 1;
+  min-width: 80px;
+  background-color: #0A1628;
+  color: #C9A84C;
+  font-family: 'Arial', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* ---- CTA BUTTON ---- */
+.email-cta-wrapper {
+  text-align: center;
+  margin: 32px 0;
+}
+
+.email-cta-btn {
+  display: inline-block;
+  background-color: #C9A84C;
+  color: #0A1628 !important;
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 40px;
+  border-radius: 4px;
+  mso-padding-alt: 0;
+}
+
+.email-cta-btn:hover {
+  background-color: #B8943E;
+  color: #0A1628 !important;
+}
+
+.email-cta-sub {
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  color: #8A8A9A;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ---- DIVIDER ---- */
+.email-divider {
+  height: 1px;
+  background-color: #E8E8EE;
+  margin: 32px 0;
+}
+
+.email-divider-gold {
+  height: 1px;
+  background-color: #C9A84C;
+  opacity: 0.3;
+  margin: 32px 0;
+}
+
+/* ---- FOOTER ---- */
+.email-footer {
+  background-color: #0A1628;
+  padding: 32px 40px;
+  text-align: center;
+}
+
+.email-footer-logo {
+  font-family: 'Georgia', serif;
+  font-size: 18px;
+  color: #C9A84C;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.email-footer-social {
+  margin-bottom: 20px;
+}
+
+.email-footer-social a {
+  display: inline-block;
+  color: #C9A84C;
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  margin: 0 10px;
+  opacity: 0.8;
+}
+
+.email-footer-social a:hover { opacity: 1; }
+
+.email-footer-text {
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  color: #5A6A7A;
+  line-height: 1.6;
+}
+
+.email-footer-text a {
+  color: #C9A84C;
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.email-footer-text a:hover { opacity: 1; }
+
+.email-footer-address {
+  font-family: 'Arial', sans-serif;
+  font-size: 11px;
+  color: #3A4A5A;
+  margin-top: 16px;
+}
+
+/* ---- SCORE DISPLAY ---- */
+.score-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.score-label {
+  font-family: 'Arial', sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: #0A1628;
+  width: 120px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.score-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background-color: #E8E8EE;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 12px;
+}
+
+.score-bar-fill {
+  height: 100%;
+  background-color: #C9A84C;
+  border-radius: 3px;
+}
+
+.score-num {
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: #C9A84C;
+  width: 24px;
+  text-align: right;
+}
+
+/* ---- RESPONSIVE ---- */
+@media only screen and (max-width: 600px) {
+  .email-body { padding: 28px 24px; }
+  .email-header { padding: 24px 20px; }
+  .email-footer { padding: 24px 20px; }
+  .email-logo { font-size: 28px; }
+  .email-cta-btn { padding: 14px 28px; font-size: 14px; }
+  .pillars-grid { gap: 6px; }
+  .pillar-chip { font-size: 10px; padding: 8px 4px; }
+}
+
+@media only screen and (max-width: 400px) {
+  .email-body { padding: 20px 16px; }
+  .email-hero-title { font-size: 22px; }
+  .pillars-grid { flex-direction: column; }
+  .pillar-chip { min-width: 100%; }
+}
