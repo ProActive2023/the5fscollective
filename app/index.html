@@ -3,84 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>5Fs Daily Check-in</title>
-  <meta name="theme-color" content="#0A1628">
+  <title>5Fs Collective — App</title>
+  <meta name="theme-color" content="#0B1320">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="5Fs">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
-  <link rel="stylesheet" href="../css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/app.css">
 </head>
 <body>
-
-<!-- LOCK SCREEN -->
-<div class="screen active" id="screen-lock">
-  <div class="lock-icon">🌅</div>
-  <h1 class="lock-title" id="lock-title">Rate Your 5Fs<br>to Start Your Day</h1>
-  <p class="lock-sub" id="lock-sub">Faith. Family. Finance. Fitness. Fulfillment.<br>10 seconds. Total honesty.</p>
-  <span class="streak-badge" id="lock-streak-badge" style="display:none;">🔥 0 Day Streak</span>
-  <button class="btn btn-gold" id="lock-begin-btn" style="max-width:280px;">Begin Check-in</button>
-  <button class="btn btn-ghost" id="lock-history-btn" style="max-width:280px;margin-top:12px;">View History</button>
-</div>
-
-<!-- CHECK-IN SCREEN -->
-<div class="screen" id="screen-checkin">
-  <div class="checkin-header">
-    <h2>Today's 5Fs</h2>
-    <p>Rate each from 1 to 10</p>
-    <div class="total-score-live" id="total-live">0/25</div>
-  </div>
-  <div class="pillars-list" id="pillars-list"></div>
-  <div class="checkin-footer">
-    <button class="btn btn-gold" id="submit-btn" disabled>Rate All 5 (0/5)</button>
-  </div>
-</div>
-
-<!-- RESULT SCREEN -->
-<div class="screen" id="screen-result">
-  <div class="result-icon">✨</div>
-  <p class="result-label">Today's Score</p>
-  <div class="result-score" id="result-score">21</div>
-  <p class="result-outof" id="result-max">out of 25</p>
-
-  <div class="result-breakdown" id="result-breakdown"></div>
-
-  <p class="streak-display" id="streak-display">🔥 1 day streak!</p>
-
-  <div class="quote-box">
-    <p class="quote-text" id="quote-text"></p>
-    <p class="quote-ref" id="quote-ref"></p>
-  </div>
-
-  <div class="result-actions">
-    <button class="btn btn-gold" id="share-skool-btn">Share My Score</button>
-    <button class="btn btn-outline" id="view-history-btn">View History</button>
-    <button class="btn btn-ghost" id="result-back-btn">Done</button>
-  </div>
-</div>
-
-<!-- HISTORY SCREEN -->
-<div class="screen" id="screen-history">
-  <div class="history-header">
-    <h2>Your 7-Day Streak</h2>
-    <p>Daily totals out of 25</p>
-  </div>
-
-  <div class="bar-chart" id="bar-chart"></div>
-
-  <p style="text-align:center;color:rgba(255,255,255,0.6);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Pillar Averages</p>
-  <div class="averages-grid" id="averages-grid"></div>
-
-  <div class="history-footer">
-    <button class="btn btn-gold" id="history-checkin-btn">Check In Today</button>
-    <button class="btn btn-ghost" id="history-back-btn" style="margin-top:12px;">Back</button>
-  </div>
-</div>
-
-<script src="app.js"></script>
+  <div id="app"></div>
+  <script src="app.js"></script>
 </body>
 </html>
